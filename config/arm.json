@@ -1,0 +1,27 @@
+{
+  "driver": {
+    "type": "simulated",
+    "frequency_hz": 50,
+    "i2c_bus": 1,
+    "address": 64
+  },
+  "links": {
+    "base_height_mm": 70,
+    "upper_arm_mm": 105,
+    "forearm_mm": 145
+  },
+  "joints": {
+    "base": { "channel": 0, "min_angle": 0, "max_angle": 180, "home": 90, "offset": 0, "direction": 1 },
+    "shoulder": { "channel": 1, "min_angle": 15, "max_angle": 165, "home": 90, "offset": 0, "direction": 1 },
+    "elbow": { "channel": 2, "min_angle": 0, "max_angle": 180, "home": 90, "offset": 180, "direction": 1 },
+    "gripper": { "channel": 3, "min_angle": 30, "max_angle": 120, "home": 30 }
+  },
+  "gripper": {
+    "open_angle": 30,
+    "closed_angle": 110
+  },
+  "motion": {
+    "step_deg": 2,
+    "step_delay_s": 0.02
+  }
+}
