@@ -7,6 +7,12 @@ Você diz o ponto `(x, y, z)` em milímetros e o programa calcula o ângulo de c
 Roda sem hardware nenhum, no modo simulado, e numa Raspberry Pi com uma placa PCA9685
 quando o braço estiver montado.
 
+## Equipe
+
+| Nome | Papel | Contato |
+|---|---|---|
+| Genilson Silva de Araújo Júnior | Desenvolvimento | [GitHub](https://github.com/GenilsonJrs) |
+
 ## Hardware
 
 | Peça | Exemplo |
