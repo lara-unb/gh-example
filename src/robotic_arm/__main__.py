@@ -1,3 +1,9 @@
+"""Linha de comando do braço robótico.
+
+Oferece os comandos demo, home, move e gripper, lendo a configuração do
+arquivo JSON indicado e registrando cada movimento no log.
+"""
+
 import argparse
 import logging
 import sys
@@ -12,10 +18,23 @@ SAFE_HEIGHT = 80
 
 
 def above(point: Point) -> Point:
+    """Devolve o ponto na mesma posição horizontal, na altura segura.
+
+    Args:
+        point: Ponto de referência.
+
+    Returns:
+        Ponto com os mesmos x e y e z igual a SAFE_HEIGHT.
+    """
     return Point(point.x, point.y, SAFE_HEIGHT)
 
 
 def run_demo(arm: RoboticArm) -> None:
+    """Executa a demonstração: pega um objeto em PICK e solta em PLACE.
+
+    Args:
+        arm: Braço que executa os movimentos.
+    """
     arm.home()
     arm.open_gripper()
     arm.move_to(above(PICK))
@@ -30,6 +49,11 @@ def run_demo(arm: RoboticArm) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Monta o leitor de argumentos com as opções e os comandos aceitos.
+
+    Returns:
+        Leitor de argumentos pronto para uso.
+    """
     parser = argparse.ArgumentParser(prog="robotic-arm", description="Controle do braço robótico")
     parser.add_argument("-c", "--config", default="config/arm.json", help="arquivo de configuração")
     parser.add_argument("-v", "--verbose", action="store_true", help="mostra os pulsos enviados")
@@ -49,6 +73,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Lê os argumentos, carrega a configuração e executa o comando pedido.
+
+    Args:
+        argv: Argumentos da linha de comando. Se None, usa os de sys.argv.
+
+    Returns:
+        0 em caso de sucesso, ou 1 se o ponto ou o ângulo pedido for inválido.
+    """
     args = build_parser().parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
